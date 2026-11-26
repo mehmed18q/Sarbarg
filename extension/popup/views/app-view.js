@@ -32,7 +32,7 @@ export function renderApp(model, i18n) {
       <section class="panel" data-key="panel-${tab}-${model.selected.profile.id}" role="tabpanel">
         ${EDITOR_PANELS[tab](model, i18n)}
       </section>
-      ${renderFooter(i18n)}
+      ${renderFooter(model, i18n)}
     </main>
     ${Object.entries(SUGGESTION_LIST_IDS).map(
       ([listName, id]) =>

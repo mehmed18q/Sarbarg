@@ -180,6 +180,12 @@ async function exercisePopup(control) {
     credit.join(' ')
   );
 
+  const version = await control.evaluate(`(() => {
+    const link = document.querySelector('.credit a[href$="/CHANGELOG.md"]');
+    return { shown: link?.textContent ?? null, manifest: ${EXT}.runtime.getManifest().version };
+  })()`);
+  check('footer shows the version from the manifest', version.shown === `v${version.manifest}`, version.shown);
+
   const shown = await control.evaluate(`document.querySelector('[data-input="header.value"]').value`);
   check('typed text survives re-renders', shown === 'from the popup', shown);
   return results;

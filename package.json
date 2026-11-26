@@ -1,5 +1,6 @@
 {
   "name": "sarbarg",
+  "version": "1.0.0",
   "private": true,
   "description": "Sarbarg: change HTTP request and response headers with profiles, in Chrome and Firefox",
   "author": "Sadeq Kiomarsi (https://github.com/mehmed18q)",
@@ -11,6 +12,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "icons": "node scripts/make-icons.mjs",
+    "version": "node scripts/sync-version.mjs && git add extension/manifest.json",
     "test": "node --test \"tests/unit/*.test.js\"",
     "test:browsers": "node tests/e2e/run.mjs",
     "lint": "eslint .",

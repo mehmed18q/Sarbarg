@@ -35,5 +35,6 @@ new PopupApp({
     siteAccess,
     importPrompt: parameters.has('import'),
     popupCanPickFiles: !isFirefox,
+    version: extensionApi.runtime.getManifest().version,
   },
 }).start();

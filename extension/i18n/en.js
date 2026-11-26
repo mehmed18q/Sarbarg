@@ -4,6 +4,7 @@ export default {
   'common.close': 'Close',
   'footer.repository': 'Sarbarg on GitHub',
   'footer.developedBy': 'Development by',
+  'footer.changelog': 'What changed in each version',
 
   // Sidebar
   'sidebar.profiles': 'Profiles',

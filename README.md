@@ -97,6 +97,20 @@ and Firefox (WebDriver BiDi). They check what a local test server actually recei
 pages actually get back, then save screenshots of the popup in `artifacts/screenshots/`.
 `CHROME_BIN` and `FIREFOX_BIN` select other browser binaries.
 
+### Versions
+
+The version lives in `package.json` and `extension/manifest.json`, and a unit test fails when they
+differ. The popup's footer shows it and links to the [changelog](CHANGELOG.md). To release, commit
+the new version's section in `CHANGELOG.md`, then:
+
+```bash
+npm version patch      # or minor / major: updates both files, commits and tags v1.0.1
+npm run build          # dist/sarbarg-1.0.1-chrome.zip and dist/sarbarg-1.0.1-firefox.zip
+```
+
+Browsers accept only one to four numbers (`1.2.0`), so pre-release versions like `1.2.0-beta.1`
+are refused.
+
 ### Structure
 
 ```
@@ -109,7 +123,7 @@ extension/
   popup/        state/ (store, commands, view model), views/ (pure templates), controllers/
                 (events → commands), ui/ (DOM patching, popover, toasts, icons) and services/.
   i18n/         English and Persian text.
-scripts/        build and icon generation (Node, no dependencies).
+scripts/        build, icon generation and version sync (Node, no dependencies).
 tests/unit/     node:test, with in-memory fakes for the browser-backed services.
 tests/e2e/      real-browser scenario and the Chrome and Firefox drivers.
 ```

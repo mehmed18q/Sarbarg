@@ -4,6 +4,7 @@ export default {
   'common.close': 'بستن',
   'footer.repository': 'سربرگ در گیت‌هاب',
   'footer.developedBy': 'توسعه توسط',
+  'footer.changelog': 'تغییرات هر نسخه',
 
   // Sidebar
   'sidebar.profiles': 'پروفایل‌ها',

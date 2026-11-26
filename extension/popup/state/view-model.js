@@ -17,6 +17,7 @@ import { compileProfile } from '../../core/rule-builder.js';
  * @property {{ tabId: number, url: string, title: string } | null} page  The tab behind the popup.
  * @property {boolean} siteAccess  Whether the browser lets Sarbarg change requests to websites.
  * @property {boolean} importPrompt  Show the import banner (the Firefox popup cannot pick files).
+ * @property {string} version  Sarbarg's version, from the manifest.
  *
  * @typedef {object} ProfileSummary
  * @property {Profile} profile
@@ -39,6 +40,7 @@ import { compileProfile } from '../../core/rule-builder.js';
  * @property {ProfileSummary} selected
  * @property {number} runningCount
  * @property {string | null} pageMatch  One of PAGE_MATCH, or null without a page.
+ * @property {string} version
  */
 
 export const HEALTH = Object.freeze({
@@ -77,6 +79,7 @@ export function buildViewModel(store, environment) {
     selected,
     runningCount: profiles.filter((summary) => summary.profile.running).length,
     pageMatch: page ? matchPage(selected.profile, page) : null,
+    version: environment.version,
   };
 }
 
