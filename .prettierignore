@@ -1,0 +1,6 @@
+dist/
+build/
+artifacts/
+node_modules/
+extension/fonts/
+extension/icons/

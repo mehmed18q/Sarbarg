@@ -1,0 +1,255 @@
+/* Things floating above the app: popovers (menus, pickers, help) and toasts. */
+.popover {
+  position: fixed;
+  z-index: 20;
+  min-width: 190px;
+  max-width: 340px;
+  max-height: calc(100vh - 16px);
+  padding: 5px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--raised);
+  box-shadow: var(--shadow-pop);
+  animation: pop-in 0.14s var(--ease);
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+    translate: 0 -3px;
+  }
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 7px;
+  text-align: start;
+  transition: background 0.12s;
+}
+.menu-item .icon {
+  width: 15px;
+  height: 15px;
+  color: var(--muted);
+}
+.menu-item:hover:not(:disabled),
+.menu-item:focus-visible {
+  outline: none;
+  background: var(--hover);
+}
+.menu-item.is-danger,
+.menu-item.is-danger .icon {
+  color: var(--err);
+}
+.menu-item.is-danger:hover {
+  background: var(--err-soft);
+}
+.menu-check {
+  display: grid;
+  width: 15px;
+  color: var(--accent);
+}
+.menu-check .icon {
+  color: inherit;
+  stroke-width: 2.4;
+}
+.menu-separator {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--line);
+}
+.menu-heading,
+.menu-note {
+  padding: 6px 10px 4px;
+  color: var(--faint);
+  font-size: 11.5px;
+}
+.menu-note {
+  padding: 10px;
+}
+
+/* Color picker */
+.popover.is-colors {
+  min-width: 0;
+  padding: 8px;
+}
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 28px);
+  gap: 6px;
+}
+.swatch {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--profile);
+  color: #fff;
+  transition:
+    scale 0.12s var(--ease),
+    box-shadow 0.12s;
+}
+.swatch:hover,
+.swatch:focus-visible {
+  outline: none;
+  scale: 1.1;
+}
+.swatch[aria-checked='true'] {
+  box-shadow:
+    0 0 0 2px var(--raised),
+    0 0 0 4px var(--profile);
+}
+.swatch .icon {
+  width: 14px;
+  height: 14px;
+  stroke-width: 3;
+}
+
+/* Tab picker */
+.popover.is-tabs {
+  width: 320px;
+}
+.tab-options {
+  display: flex;
+  flex-direction: column;
+}
+.tab-option {
+  min-height: 42px;
+}
+.tab-option-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.tab-option-text strong,
+.tab-option-text span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tab-option-text strong {
+  font-weight: 550;
+}
+.tab-option-text span {
+  color: var(--faint);
+  font-size: 11px;
+}
+
+/* Pattern help */
+.popover.is-help {
+  width: 330px;
+  padding: 14px 16px;
+}
+.pattern-help h3 {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.pattern-help dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 12px;
+  margin: 0 0 10px;
+}
+.pattern-help dt {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.pattern-help dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.pattern-help p {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Toasts */
+.toasts {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 14px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(520px, calc(100vw - 32px));
+  padding: 8px 8px 8px 12px;
+  border-radius: 10px;
+  background: var(--toast-bg);
+  color: var(--toast-text);
+  box-shadow: var(--shadow-pop);
+  font-size: 12.5px;
+  pointer-events: auto;
+  opacity: 0;
+  translate: 0 8px;
+  transition:
+    opacity 0.2s var(--ease),
+    translate 0.2s var(--ease);
+}
+:root[dir='rtl'] .toast {
+  padding: 8px 12px 8px 8px;
+}
+.toast.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+.toast > .icon {
+  width: 15px;
+  height: 15px;
+}
+.toast-success > .icon {
+  color: #4cc38a;
+}
+.toast-error > .icon {
+  color: #f2766b;
+}
+.toast-message {
+  flex: 1;
+}
+.toast-action {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 6px;
+  color: inherit;
+  font-weight: 650;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.toast-action:hover {
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+.toast-close {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  color: inherit;
+  opacity: 0.6;
+}
+.toast-close:hover {
+  opacity: 1;
+}
+.toast-close .icon {
+  width: 14px;
+  height: 14px;
+}

@@ -1,0 +1,300 @@
+/* Reusable controls: buttons, fields, select, checkbox, switch, pills. */
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--paper);
+  box-shadow: var(--shadow-small);
+  font-weight: 550;
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s,
+    box-shadow 0.15s;
+}
+.button .icon {
+  width: 15px;
+  height: 15px;
+}
+.button:hover:not(:disabled) {
+  background: var(--hover);
+  border-color: color-mix(in srgb, var(--line), var(--text) 12%);
+}
+.button:active:not(:disabled) {
+  background: var(--pressed);
+}
+.button.is-primary {
+  background: var(--solid);
+  border-color: var(--solid);
+  color: var(--on-solid);
+}
+.button.is-primary:hover:not(:disabled) {
+  background: var(--solid-hover);
+  border-color: var(--solid-hover);
+}
+.button.is-small {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+.button.is-ghost {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+}
+.button.is-ghost:hover:not(:disabled) {
+  background: var(--hover);
+  border-color: transparent;
+  color: var(--text);
+}
+.button code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--chip);
+  color: var(--text);
+  font-size: 11px;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-small);
+  color: var(--muted);
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.icon-button:hover:not(:disabled),
+.icon-button[aria-expanded='true'] {
+  background: var(--hover);
+  color: var(--text);
+}
+.icon-button.is-small {
+  width: 24px;
+  height: 24px;
+}
+.icon-button.is-small .icon {
+  width: 14px;
+  height: 14px;
+}
+.icon-button.is-subtle {
+  color: var(--faint);
+}
+.icon-button.is-danger:hover:not(:disabled) {
+  background: var(--err-soft);
+  color: var(--err);
+}
+
+/* Text fields */
+.field {
+  width: 100%;
+  min-width: 0;
+  height: var(--field-height);
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--paper);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    background 0.15s;
+}
+.field::placeholder {
+  color: var(--faint);
+  font-family: var(--font);
+}
+.field:hover:not(:disabled):not(:focus) {
+  border-color: color-mix(in srgb, var(--line), var(--text) 14%);
+}
+.field:focus {
+  border-color: var(--solid);
+  box-shadow: 0 0 0 3px var(--focus);
+}
+.field:disabled {
+  background: transparent;
+  border-style: dashed;
+}
+
+/* Select with a custom caret */
+.select {
+  position: relative;
+  display: block;
+}
+.select select {
+  appearance: none;
+  width: 100%;
+  height: var(--field-height);
+  padding-inline: 10px 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--paper);
+  font-weight: 550;
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.select select:focus-visible {
+  outline: none;
+  border-color: var(--solid);
+  box-shadow: 0 0 0 3px var(--focus);
+}
+.select > .icon {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 50%;
+  width: 13px;
+  height: 13px;
+  translate: 0 -50%;
+  color: var(--faint);
+  pointer-events: none;
+}
+.select[data-op='set'] select {
+  color: var(--accent);
+}
+.select[data-op='append'] select {
+  color: var(--ok);
+}
+.select[data-op='remove'] select {
+  color: var(--err);
+}
+
+/* Checkbox */
+.checkbox {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+}
+.checkbox input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.checkbox-box {
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border: 1.5px solid color-mix(in srgb, var(--line), var(--text) 18%);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--on-solid);
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.checkbox-box .icon {
+  width: 12px;
+  height: 12px;
+  stroke-width: 3;
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity 0.15s,
+    scale 0.15s var(--ease);
+}
+.checkbox input:checked + .checkbox-box {
+  background: var(--solid);
+  border-color: var(--solid);
+}
+.checkbox input:checked + .checkbox-box .icon {
+  opacity: 1;
+  scale: 1;
+}
+.checkbox input:focus-visible + .checkbox-box {
+  box-shadow: 0 0 0 3px var(--focus);
+}
+
+/* Switch: on takes the profile's color */
+.switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 32px;
+  height: 18px;
+  border-radius: var(--radius-pill);
+  background: var(--switch-off);
+  transition: background 0.2s var(--ease);
+}
+.switch[aria-checked='true'] {
+  background: var(--profile, var(--solid));
+}
+.switch-knob {
+  position: absolute;
+  top: 2px;
+  inset-inline-start: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px #0003;
+  transition: inset-inline-start 0.2s var(--ease);
+}
+.switch[aria-checked='true'] .switch-knob {
+  inset-inline-start: 16px;
+}
+
+/* Health pill */
+.health-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--chip);
+  color: var(--muted);
+}
+.health-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.health-pill[data-health='running'] {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.health-pill[data-health='running'] .health-dot {
+  animation: pulse 2.4s ease-in-out infinite;
+}
+.health-pill[data-health='paused'],
+.health-pill[data-health='idle'],
+.health-pill[data-health='warning'] {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+.health-pill[data-health='error'] {
+  background: var(--err-soft);
+  color: var(--err);
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 0%, transparent);
+  }
+}

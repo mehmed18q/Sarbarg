@@ -1,0 +1,126 @@
+/* Design tokens: fonts, the ocean palette shared with Bandar and Khana, profile colors. */
+@font-face {
+  font-family: Persian;
+  src: url('../../fonts/NotoSansArabic-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+@font-face {
+  font-family: Persian;
+  src: url('../../fonts/NotoSansArabic-SemiBold.ttf') format('truetype');
+  font-weight: 500 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+
+:root {
+  --font: Persian, Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  --mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, 'DejaVu Sans Mono', Menlo, monospace;
+  --hue: 213;
+  --sat: 65%;
+  --radius: 10px;
+  --radius-small: 7px;
+  --radius-pill: 999px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --sidebar-width: 222px;
+  --field-height: 32px;
+
+  color-scheme: light;
+  --bg: hsl(var(--hue) 22% 97.5%);
+  --sidebar: hsl(var(--hue) 22% 95%);
+  --paper: #fff;
+  --raised: #fff;
+  --hover: hsl(var(--hue) 30% 95.5%);
+  --pressed: hsl(var(--hue) 30% 92.5%);
+  --text: hsl(var(--hue) 20% 17%);
+  --muted: hsl(var(--hue) 10% 44%);
+  --faint: hsl(var(--hue) 10% 60%);
+  --line: hsl(var(--hue) 18% 87.5%);
+  --line-soft: hsl(var(--hue) 20% 92.5%);
+  --chip: hsl(var(--hue) 25% 93.5%);
+  --accent: hsl(var(--hue) var(--sat) 40%);
+  --accent-soft: hsl(var(--hue) 75% 95.5%);
+  --solid: hsl(var(--hue) var(--sat) 47%);
+  --solid-hover: hsl(var(--hue) var(--sat) 41%);
+  --on-solid: #fff;
+  --ok: #18915a;
+  --ok-soft: #e2f5eb;
+  --warn: #b26b05;
+  --warn-soft: #fcf1db;
+  --err: #cf3a31;
+  --err-soft: #fdebe9;
+  --info: hsl(var(--hue) var(--sat) 40%);
+  --info-soft: hsl(var(--hue) 75% 95.5%);
+  --switch-off: hsl(var(--hue) 14% 80%);
+  --focus: hsl(var(--hue) 90% 55% / 0.45);
+  --shadow-small: 0 1px 2px hsl(var(--hue) 30% 20% / 0.07);
+  --shadow: 0 1px 2px hsl(var(--hue) 30% 20% / 0.06), 0 6px 18px hsl(var(--hue) 30% 20% / 0.06);
+  --shadow-pop: 0 4px 10px hsl(var(--hue) 30% 15% / 0.08), 0 18px 48px hsl(var(--hue) 30% 15% / 0.16);
+  --toast-bg: hsl(var(--hue) 22% 15%);
+  --toast-text: hsl(var(--hue) 20% 96%);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: hsl(var(--hue) 16% 10%);
+  --sidebar: hsl(var(--hue) 17% 8%);
+  --paper: hsl(var(--hue) 15% 13.5%);
+  --raised: hsl(var(--hue) 15% 16%);
+  --hover: hsl(var(--hue) 15% 17%);
+  --pressed: hsl(var(--hue) 15% 20%);
+  --text: hsl(var(--hue) 17% 91%);
+  --muted: hsl(var(--hue) 12% 66%);
+  --faint: hsl(var(--hue) 10% 47%);
+  --line: hsl(var(--hue) 14% 22.5%);
+  --line-soft: hsl(var(--hue) 15% 17.5%);
+  --chip: hsl(var(--hue) 15% 19.5%);
+  --accent: hsl(var(--hue) 85% 73%);
+  --accent-soft: hsl(var(--hue) 35% 20%);
+  --solid: hsl(var(--hue) var(--sat) 50%);
+  --solid-hover: hsl(var(--hue) var(--sat) 56%);
+  --ok: #4cc38a;
+  --ok-soft: #163527;
+  --warn: #e7b04a;
+  --warn-soft: #3a2c12;
+  --err: #f2766b;
+  --err-soft: #41201c;
+  --info: hsl(var(--hue) 85% 73%);
+  --info-soft: hsl(var(--hue) 35% 20%);
+  --switch-off: hsl(var(--hue) 12% 30%);
+  --focus: hsl(var(--hue) 90% 65% / 0.5);
+  --shadow-small: 0 1px 2px #0005;
+  --shadow: 0 1px 2px #0004, 0 6px 18px #0003;
+  --shadow-pop: 0 4px 10px #0005, 0 18px 48px #0008;
+  --toast-bg: hsl(var(--hue) 18% 90%);
+  --toast-text: hsl(var(--hue) 22% 12%);
+}
+
+/* Profile colors: the stored name selects the value. */
+[data-color='blue'] {
+  --profile: #3b82f6;
+}
+[data-color='teal'] {
+  --profile: #14b8a6;
+}
+[data-color='green'] {
+  --profile: #22a55a;
+}
+[data-color='amber'] {
+  --profile: #e0a00f;
+}
+[data-color='orange'] {
+  --profile: #f97316;
+}
+[data-color='red'] {
+  --profile: #e5484d;
+}
+[data-color='pink'] {
+  --profile: #e94d9b;
+}
+[data-color='violet'] {
+  --profile: #8b5cf6;
+}
+[data-color='slate'] {
+  --profile: #64748b;
+}
