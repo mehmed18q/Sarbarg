@@ -7,6 +7,7 @@ import { html } from '../ui/html.js';
 import { renderBanners } from './banners-view.js';
 import { renderEditorHeader } from './editor-header-view.js';
 import { renderFilters } from './filters-view.js';
+import { renderFooter } from './footer-view.js';
 import { renderHeaderList, SUGGESTION_LIST_IDS } from './headers-view.js';
 import { renderSidebar } from './sidebar-view.js';
 
@@ -31,6 +32,7 @@ export function renderApp(model, i18n) {
       <section class="panel" data-key="panel-${tab}-${model.selected.profile.id}" role="tabpanel">
         ${EDITOR_PANELS[tab](model, i18n)}
       </section>
+      ${renderFooter(i18n)}
     </main>
     ${Object.entries(SUGGESTION_LIST_IDS).map(
       ([listName, id]) =>

@@ -91,6 +91,11 @@ code,
   stroke-linejoin: round;
 }
 
+.icon.is-filled {
+  fill: currentColor;
+  stroke: none;
+}
+
 .logo {
   width: 32px;
   height: 32px;

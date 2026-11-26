@@ -2,6 +2,8 @@
 export default {
   'app.name': 'Sarbarg',
   'common.close': 'Close',
+  'footer.repository': 'Sarbarg on GitHub',
+  'footer.developedBy': 'Development by',
 
   // Sidebar
   'sidebar.profiles': 'Profiles',

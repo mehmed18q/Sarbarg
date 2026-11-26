@@ -2,6 +2,11 @@
   "name": "sarbarg",
   "private": true,
   "description": "Sarbarg: change HTTP request and response headers with profiles, in Chrome and Firefox",
+  "author": "Sadeq Kiomarsi (https://github.com/mehmed18q)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mehmed18q/Sarbarg.git"
+  },
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",

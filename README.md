@@ -134,3 +134,8 @@ Design choices:
 - **One source of truth.** The stored state is normalized the same way everywhere (ids, defaults,
   limits). Data written in another shape is normalized and saved once, so the popup and the
   background always agree.
+
+---
+
+© 2026 · Development by [Sadeq Kiomarsi](https://github.com/mehmed18q) ·
+[github.com/mehmed18q/Sarbarg](https://github.com/mehmed18q/Sarbarg)

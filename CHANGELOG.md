@@ -14,4 +14,5 @@ First release.
   to the current tab. The toolbar badge counts running profiles in the profile's color.
 - Import from ModHeader and OpenModHeader; export all profiles or one.
 - Light, dark and system themes; English and Persian interface; full-page view.
+- Footer with links to the repository and the developer on GitHub.
 - Chrome 121+ and Firefox 128+, tested end to end in both.

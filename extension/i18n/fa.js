@@ -2,6 +2,8 @@
 export default {
   'app.name': 'سربرگ',
   'common.close': 'بستن',
+  'footer.repository': 'سربرگ در گیت‌هاب',
+  'footer.developedBy': 'توسعه توسط',
 
   // Sidebar
   'sidebar.profiles': 'پروفایل‌ها',

@@ -173,6 +173,13 @@ async function exercisePopup(control) {
   ).catch((error) => error.message);
   check('typing in a header row saves it', typed && typeof typed !== 'string', typed);
 
+  const credit = await control.evaluate(`[...document.querySelectorAll('.credit a')].map((link) => link.href)`);
+  check(
+    'footer links to the repository and the developer',
+    credit.includes('https://github.com/mehmed18q/Sarbarg') && credit.includes('https://github.com/mehmed18q'),
+    credit.join(' ')
+  );
+
   const shown = await control.evaluate(`document.querySelector('[data-input="header.value"]').value`);
   check('typed text survives re-renders', shown === 'from the popup', shown);
   return results;
